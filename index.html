@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment 1</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="tooltip" style="display: none"></div>
+    <div class="container">
+      <div class="header">
+        <span class="header-dot"></span>
+        <h1>Chicago Crime Analysis</h1>
+        <span class="header-dot"></span>
+      </div>
+      <br />
+      <div>
+        <br /><br />
+        <p>
+          This visualization explores the Chicago Crimes Dataset, collected by
+          the City of Chicago. Focusing on recent occurrences, the visualization
+          utilizes a subset of the broader 2001-2026 crime data, narrowing in on
+          the years 2023-2026. From this subset the crime type, year of
+          occurrence, and whether an arrest was made following the crime report
+          is shown. These factors are explored based on two variables, one being
+          crime count (amount of occurrences per crime), and the other being
+          arrest rate (the proportion of occurrences that resulted in arrest).
+          Exploring the data based on these attributes provides valuable insight
+          on the prevalence of certain crimes, as well as how those crimes
+          typically end up resolved.
+        </p>
+        <br />
+        <p>
+          A bubble chart was chosen to visually encode the data, as crime
+          involves many factors and through implementing a bubble chart it
+          becomes evident how a multitude of factors impact each other,
+          highlighting underlying patterns. This decision was made after
+          considering alternative options such as bar charts and line graphs,
+          however they did not showcase the layers of the data in a way that was
+          not overtly complex. With the bubble chart users can uniquely choose
+          the x-axis ,y-axis, and size variables to dynamically change and
+          re-encode the focus of the visualization. Additionally, users can view
+          data points from each year between 2023-2026 by utilizing the slider
+          tool to dynamically filter the data. The chart uses uniquely colored
+          bubbles, with their correlated crimes in the legend. Users can click
+          on entries in the legend to filter the visualization, this removes
+          other data points except for the one chosen to be examined.
+          Furthermore, the visualization offers the ability to zoom in and move,
+          to gain a better visual of specific sections of the chart. Every data
+          point on the chart shows a tooltip upon hovering over it, this tool
+          tip states the type of crime, crime count, and arrest percentage for
+          that specific point. Morever, upon clicking on a data point, a second
+          visualization will appear showcasing the amount of reported cases for
+          the selected crime across the span 2023 - February 28, 2026.
+        </p>
+        <br />
+        <p>
+          The dataset utilized for this visualization was the
+          Crimes-2001-to-present-Dashboard obtained from the Chicago Data Portal
+          (https://data.cityofchicago.org/stories/s/Crimes-2001-to-present-Dashboard/5cd6-ry5g).
+        </p>
+        <br />
+        <p>
+          The work was completed by Ryley Haynes, taking about 6-7 hours in
+          total. Initially, a big challenge was deciding what variables from the
+          dataset to focus on. After choosing relevant and interesting variables
+          it became necessary to narrow down the scope of the information due to
+          the large dataset size. This led to the initiative to focus on recent
+          years instead of the entire range of the information (2001-Present).
+          From there the chart was created and necessary information from the
+          csv file was linked, and the aforementioned features were added.
+          Finally a final fine-tuning of the visualization, such as smoothening
+          out the legend and ensuring the layout fit all aspects of the
+          visualization fully was completed.
+        </p>
+        <br />
+        <p>
+          The CSS and styling was assisted through the usage of Claude, to help
+          facilitate a smooth and cohesive visual design.
+        </p>
+        <br /><br />
+      </div>
+      <div class="controls">
+        <div class="dropdowns">
+          <div class="control-group">
+            <label>X Axis</label>
+            <select id="xVariable" class="variable"></select>
+          </div>
+          <div class="divider"></div>
+          <div class="control-group">
+            <label>Y Axis</label>
+            <select id="yVariable" class="variable"></select>
+          </div>
+          <div class="divider"></div>
+          <div class="control-group">
+            <label>Size</label>
+            <select id="sizeVariable" class="variable"></select>
+          </div>
+        </div>
+        <div class="slider-row">
+          <label>Year</label>
+          <div id="slider"></div>
+          <span id="yearDisplay">2023</span>
+        </div>
+      </div>
+      <hr />
+      <div id="vis"></div>
+      <br />
+      <hr />
+      <br />
+      <div id="trendline" style="display: none"></div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/d3-simple-slider"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
